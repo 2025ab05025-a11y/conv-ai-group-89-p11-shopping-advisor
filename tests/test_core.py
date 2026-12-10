@@ -149,11 +149,13 @@ class AdvisorTests(unittest.TestCase):
         self.assertEqual(response.action, "recommend")
         self.assertEqual(response.tool["match_count"], 4)
         self.assertTrue(response.after.strict_max)
+        self.assertIn("under 5,000 rupees", response.message)
+        self.assertIn("2,499 rupees", response.message)
 
     def test_browse_returns_the_full_category_without_mutating_saved_filters(self):
         planner = FixturePlanner({"action": "edit"}, {"action": "browse"})
         app = Advisor(self.store, planner)
-        saved = app.turn("buyer", "Cobalt mechanical keyboards up to ₹6,000").after
+        saved = app.turn("buyer", "Cobalt mechanical keyboards up to \u20b96,000").after
         result = app.turn("buyer", "what all monitors you have")
         self.assertEqual(result.action, "browse")
         self.assertEqual(result.after, saved)

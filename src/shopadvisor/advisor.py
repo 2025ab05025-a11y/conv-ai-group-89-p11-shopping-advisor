@@ -8,14 +8,14 @@ from time import perf_counter
 from .catalogue import SearchResult, filter_catalogue
 from .llm import LLMPlanner, ModelError
 from .literals import candidate, corroborate
-from .models import Constraints
+from .models import Constraints, format_price
 from .parser import (HELP, PROBLEMS, InvalidPlan, ParsedTurn, normalize,
                      normalize_semantic_plan, validate_plan)
 from .storage import Store
 
 WELCOME = (
     "What are you shopping for? Tell me a category and any requirements. "
-    "For example, “headphones under ₹5,000”."
+    "For example, “headphones under 5,000 rupees”."
 )
 
 
@@ -77,7 +77,7 @@ def render_search(state: Constraints, result: SearchResult) -> str:
     for product in result.products:
         features = ", ".join(product.features)
         message.append(
-            f"- **{product.name}** · ₹{product.price:,} · {features} · `{product.sku}`"
+            f"- **{product.name}** · {format_price(product.price)} · {features} · `{product.sku}`"
         )
     return "\n\n".join(message[:2]) + "\n\n" + "\n".join(message[2:])
 

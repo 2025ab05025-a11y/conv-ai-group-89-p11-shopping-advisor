@@ -37,8 +37,8 @@ FEATURE_ALIASES = {
 }
 BUDGET = re.compile(
     r"(?<!\w)(?P<op>no more than|less than|below|under|up to|at most|maximum budget|max budget|"
-    r"budget(?:\s+(?:to|of|is))?|maximum|max|<=|≤|<|₹|inr\s+|rs\.?\s*)"
-    r"\s*(?:(?:₹|inr\s+|rs\.?\s*)\s*)?"
+    r"budget(?:\s+(?:to|of|is))?|maximum|max|<=|≤|<|\u20b9|inr\s+|rs\.?\s*)"
+    r"\s*(?:(?:\u20b9|inr\s+|rs\.?\s*)\s*)?"
     r"(?P<number>-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
     r"\s*(?P<scale>k)?(?:\s*(?:inr|rupees?))?(?![\w.,]|[ -]\d)"
 )
@@ -217,7 +217,7 @@ def corroborate(turn: ParsedTurn, literal: ParsedTurn | None, message: str) -> P
         if not re.search(_pattern(cue), text):
             updates.pop("brand")
     mentions_money = re.search(
-        r"₹|\b(?:budget|rupees?|inr|price|spend|afford|cost|under|below|at most|up to|no more than)\b", text
+        r"\u20b9|\b(?:budget|rupees?|inr|price|spend|afford|cost|under|below|at most|up to|no more than)\b", text
     )
     if "max_price" not in literal.updates and not mentions_money:
         updates.pop("max_price", None)

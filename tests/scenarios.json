@@ -2,11 +2,11 @@
   {
     "id": "S01",
     "kind": "Functional",
-    "goal": "Enforce a strict INR price cap and price-sort results",
+    "goal": "Enforce a strict price cap in rupees and price-sort results",
     "lessons": "L1–L4",
     "turns": [
       {
-        "input": "headphones under ₹5,000",
+        "input": "headphones under 5,000 rupees",
         "action": "recommend",
         "count": 4,
         "ids": [
@@ -29,7 +29,7 @@
     "lessons": "L1–L5",
     "turns": [
       {
-        "input": "my budget is ₹15,000",
+        "input": "my budget is 15,000 rupees",
         "action": "clarify",
         "reply": "Which category",
         "after": {
@@ -67,7 +67,7 @@
     "lessons": "L1–L5",
     "turns": [
       {
-        "input": "Cobalt mechanical keyboards up to ₹6,000",
+        "input": "Cobalt mechanical keyboards up to 6,000 rupees",
         "action": "recommend",
         "count": 2,
         "ids": [
@@ -101,7 +101,7 @@
         }
       },
       {
-        "input": "up to ₹5,599",
+        "input": "up to 5,599 rupees",
         "action": "recommend",
         "count": 1,
         "ids": [
@@ -125,7 +125,7 @@
     "lessons": "L1–L5",
     "turns": [
       {
-        "input": "Aster noise cancelling headphones under ₹5,000",
+        "input": "Aster noise cancelling headphones under 5,000 rupees",
         "action": "no_match",
         "count": 0,
         "ids": [],
@@ -140,7 +140,7 @@
         }
       },
       {
-        "input": "up to ₹5,000",
+        "input": "up to 5,000 rupees",
         "action": "recommend",
         "count": 1,
         "ids": [
@@ -206,7 +206,7 @@
     "lessons": "L1–L5",
     "turns": [
       {
-        "input": "monitors under ₹14,000",
+        "input": "monitors under 14,000 rupees",
         "action": "recommend",
         "count": 4,
         "ids": [
@@ -218,7 +218,7 @@
       {
         "input": "show requirements",
         "action": "status",
-        "reply": "monitors · under ₹14,000"
+        "reply": "monitors · under 14,000 rupees"
       },
       {
         "input": "start over",
@@ -290,7 +290,7 @@
     "lessons": "L1–L5",
     "turns": [
       {
-        "input": "I need an illuminated keyboard under ₹6,000.",
+        "input": "I need an illuminated keyboard under 6,000 rupees.",
         "action": "recommend",
         "count": 3,
         "ids": [
@@ -347,7 +347,7 @@
         }
       },
       {
-        "input": "Cobalt mechanical keyboards up to ₹6,000",
+        "input": "Cobalt mechanical keyboards up to 6,000 rupees",
         "action": "recommend",
         "count": 2,
         "ids": [
@@ -406,7 +406,7 @@
     "lessons": "L2–L5",
     "turns": [
       {
-        "input": "wireless headphones under ₹5,000",
+        "input": "wireless headphones under 5,000 rupees",
         "action": "recommend",
         "count": 3,
         "ids": [
@@ -475,7 +475,7 @@
     "lessons": "L2–L5",
     "turns": [
       {
-        "input": "waterproof headphones under ₹5,000",
+        "input": "waterproof headphones under 5,000 rupees",
         "action": "invalid",
         "reply": "could not apply",
         "unchanged": true,

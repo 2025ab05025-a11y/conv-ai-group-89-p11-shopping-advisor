@@ -3,22 +3,22 @@
 from dataclasses import dataclass, field
 import unicodedata
 
-from .models import BRANDS, CATEGORIES, MAX_BUDGET
+from .models import BRANDS, BUDGET_ERROR, CATEGORIES, MAX_BUDGET
 
 HELP = (
-    "Try “headphones under ₹5,000”, “require noise cancelling”, or "
+    "Try “headphones under 5,000 rupees”, “require noise cancelling”, or "
     "“exclude wired”. Say “show requirements”, “clear budget”, “clear brand”, "
     "“clear features”, or “start over”. Say “list all monitors” to browse the catalogue. "
-    "Prices are in INR and the catalogue is synthetic."
+    "Prices are in rupees and the catalogue is synthetic."
 )
 FEATURES = sorted(set().union(*CATEGORIES.values()))
 ACTIONS = ("edit", "search", "help", "status", "reset", "invalid")
 PROBLEMS = {
-    "budget": "Enter a budget from ₹1 to ₹1,000,000 in whole rupees.",
+    "budget": BUDGET_ERROR,
     "unsupported": "I could not apply the whole request. Type “help” for supported wording.",
     "conflict": "A feature cannot be required and excluded in the same turn.",
     "ambiguous": "Use one category, one brand and one maximum budget per request.",
-    "currency": "Enter catalogue prices in INR.",
+    "currency": "Enter catalogue prices in rupees.",
 }
 
 PLAN_SCHEMA = {

@@ -9,6 +9,12 @@ CATEGORIES = {
 }
 BRANDS = ("Aster", "Cobalt", "Juniper", "Lumen", "Nimble", "Tern")
 MAX_BUDGET = 1_000_000
+BUDGET_ERROR = f"Enter a budget from 1 to {MAX_BUDGET:,} in whole rupees."
+
+
+def format_price(amount: int) -> str:
+    unit = "rupee" if amount == 1 else "rupees"
+    return f"{amount:,} {unit}"
 
 
 @dataclass(frozen=True)
@@ -32,7 +38,7 @@ class Constraints:
             raise ValueError("A category is required to search.")
         if self.max_price is not None:
             if type(self.max_price) is not int or not 1 <= self.max_price <= MAX_BUDGET:
-                raise ValueError("Enter a budget from ₹1 to ₹1,000,000 in whole rupees.")
+                raise ValueError(BUDGET_ERROR)
         if type(self.strict_max) is not bool or (self.strict_max and self.max_price is None):
             raise ValueError("A strict maximum requires a budget.")
         if self.brand is not None and self.brand not in BRANDS:
@@ -60,7 +66,7 @@ class Constraints:
         budget = "any budget"
         if self.max_price is not None:
             relation = "under" if self.strict_max else "up to"
-            budget = f"{relation} ₹{self.max_price:,}"
+            budget = f"{relation} {format_price(self.max_price)}"
         parts = [self.category or "category pending", budget]
         if self.brand:
             parts.append(self.brand)

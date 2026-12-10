@@ -43,14 +43,14 @@ Reuse the same CLI session ID and database after a restart to resume the saved r
 
 | Type these turns in order | Expected result |
 | --- | --- |
-| `Aster noise cancelling headphones under ₹5,000` → `up to ₹5,000` | The strict cap yields no match. The inclusive cap then returns Aster Hush (HP05), retaining the other constraints. |
-| `my budget is ₹15,000` → `monitors with usb-c` | The assistant asks for the category first, then returns MN04 and MN05 using the remembered budget. |
+| `Aster noise cancelling headphones under 5,000 rupees` → `up to 5,000 rupees` | The strict cap yields no match. The inclusive cap then returns Aster Hush (HP05), retaining the other constraints. |
+| `my budget is 15,000 rupees` → `monitors with usb-c` | The assistant asks for the category first, then returns MN04 and MN05 using the remembered budget. |
 | `Cobalt mechanical keyboards up to 6000` → `exclude wired` | The assistant narrows the list from KB03 and KB06 to KB06. |
 | `what all monitors you have` | Browse all eight monitors, sorted by price. Saved requirements stay in place. |
 | `show requirements` → `start over` | Inspect and then clear the active requirements. |
 | `I need a display I can connect with USB-C and spend no more than 14,999 rupees.` → `Make it 27 inches please.` | The model interprets both paraphrases; MN04 and MN05 narrow to MN05. |
 
-Use `under` or `below` for a strict maximum and `up to` or `budget` for an inclusive maximum. Use whole INR amounts, including `5000`, `₹5,000`, or `5k`. Say `require mechanical`, `exclude wired`, `clear brand`, `clear features`, or `clear budget`. Repeat “exclude” before each unwanted feature. Type `help` for more examples.
+Use `under` or `below` for a strict maximum and `up to` or `budget` for an inclusive maximum. Use amounts in whole rupees, including `5000`, `5,000 rupees`, or `5k`. Say `require mechanical`, `exclude wired`, `clear brand`, `clear features`, or `clear budget`. Repeat “exclude” before each unwanted feature. Type `help` for more examples.
 
 | Category | Implemented feature vocabulary |
 | --- | --- |
@@ -93,4 +93,6 @@ On a workstation with Chromium already installed, pass `--chromium /path/to/chro
 
 The prompt and validators constrain the model to a small shopping vocabulary. Unsupported constraints, ranges, currency conversion, shopping outside the fixture, and OR alternatives are outside the supported domain. A model may misunderstand a paraphrase or reject a possible intent. Model startup and inference add latency. Check the visible constraints before relying on a recommendation. Prices and listings are synthetic. The app shows up to three results by ascending price and uses a local SQLite write transaction for a single-node teaching demo. The browser has per-session continuity, while the CLI supports explicit resume across processes. Phase II plan only: learn optional preferences from repeated, consented feedback and evaluate the resulting ranking.
 
+## Group ownership and packaging
 
+Read `CONTRIBUTIONS.md`, `docs/DEMO_GUIDE.md` and `docs/SUBMISSION.md`. The current implementation and run logs were prepared with Codex assistance. Each member must customize, execute, explain and verify their own contribution and disclose their actual AI use. Record real evidence in `docs/submission_details.json` and regenerate the PDF and single LMS ZIP after the four members have completed their checks.

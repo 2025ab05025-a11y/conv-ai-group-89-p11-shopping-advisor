@@ -1,5 +1,5 @@
-2026-12-10T00:20:38+05:30
-Chromium 156.0.8078.79, Streamlit page http://127.0.0.1:3002
+2026-12-10T22:25:48+05:30
+Chromium 156.0.8078.79, Streamlit page http://127.0.0.1:8501
 PASS browser startup and interactive examples
 PASS strict budget yields no match and sidebar saves cap
 PASS follow-up changes cap while reusing Aster and noise cancelling

@@ -8,7 +8,7 @@ from uuid import uuid4
 import streamlit as st
 
 from src.shopadvisor.advisor import Advisor, WELCOME
-from src.shopadvisor.models import Constraints
+from src.shopadvisor.models import Constraints, format_price
 from src.shopadvisor.storage import DEFAULT_DB, Store
 
 st.set_page_config(page_title="Shopping Advisor", page_icon="🛍️", layout="wide")
@@ -79,7 +79,7 @@ def submit(message: str) -> None:
 st.markdown(
     """
     <div class="ad-hero">
-      <div class="ad-tags">LLM-assisted search · Synthetic catalogue · INR</div>
+      <div class="ad-tags">LLM-assisted search · Synthetic catalogue · Rupees</div>
       <h1>Shopping Advisor</h1>
       <p>Find headphones, keyboards and monitors that fit your requirements.</p>
     </div>
@@ -90,7 +90,7 @@ if not st.session_state.transcript:
     st.caption("Try an example")
     first, second, third = st.columns(3)
     for column, label, message in (
-        (first, "Headphones under ₹5,000", "headphones under ₹5,000"),
+        (first, "Headphones under 5,000 rupees", "headphones under 5,000 rupees"),
         (second, "Mechanical keyboards", "mechanical keyboards"),
         (third, "Monitors with USB-C", "monitors with USB-C"),
     ):
@@ -106,7 +106,7 @@ with st.sidebar:
         st.write("Any budget")
     else:
         relation = "Under" if state.strict_max else "Up to"
-        st.write(f"{relation} ₹{state.max_price:,}")
+        st.write(f"{relation} {format_price(state.max_price)}")
     st.markdown('<p class="ad-memory">Brand</p>', unsafe_allow_html=True)
     st.write(state.brand or "Any brand")
     st.markdown('<p class="ad-memory">Features</p>', unsafe_allow_html=True)

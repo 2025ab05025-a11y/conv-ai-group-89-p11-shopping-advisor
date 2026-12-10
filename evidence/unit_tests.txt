@@ -15,8 +15,8 @@ test_schema_request_and_provider_metadata (test_core.LLMClientTests.test_schema_
 test_transport_failure_is_controlled (test_core.LLMClientTests.test_transport_failure_is_controlled) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.095s
+Ran 15 tests in 0.103s
 
 OK
 
-Injected catalogue failure trace: {'input': 'require hdmi', 'action': 'error', 'response': 'The catalogue or session store is temporarily unavailable. Please retry.', 'memory_before': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'memory_after': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'tool': {'name': 'filter_catalogue', 'arguments': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': ('hdmi',), 'excluded': ()}, 'status': 'error'}, 'model': {'status': 'fixture'}, 'elapsed_ms': 0.514}
+Injected catalogue failure trace: {'input': 'require hdmi', 'action': 'error', 'response': 'The catalogue or session store is temporarily unavailable. Please retry.', 'memory_before': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'memory_after': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'tool': {'name': 'filter_catalogue', 'arguments': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': ('hdmi',), 'excluded': ()}, 'status': 'error'}, 'model': {'status': 'fixture'}, 'elapsed_ms': 0.63}
