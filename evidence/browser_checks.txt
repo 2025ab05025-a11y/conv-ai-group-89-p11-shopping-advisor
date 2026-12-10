@@ -1,0 +1,10 @@
+2026-12-10T00:20:38+05:30
+Chromium 156.0.8078.79, Streamlit page http://127.0.0.1:3002
+PASS browser startup and interactive examples
+PASS strict budget yields no match and sidebar saves cap
+PASS follow-up changes cap while reusing Aster and noise cancelling
+PASS turn 2 shows catalogue SKU, model request ID and token usage
+PASS invalid budget keeps stored cap
+PASS Start over clears browser session requirements
+PASS mobile entry point, composer and horizontal fit
+PASS exact monitor inventory question shows all 8 catalogue entries

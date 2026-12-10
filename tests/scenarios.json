@@ -1,0 +1,489 @@
+[
+  {
+    "id": "S01",
+    "kind": "Functional",
+    "goal": "Enforce a strict INR price cap and price-sort results",
+    "lessons": "L1–L4",
+    "turns": [
+      {
+        "input": "headphones under ₹5,000",
+        "action": "recommend",
+        "count": 4,
+        "ids": [
+          "HP01",
+          "HP02",
+          "HP03"
+        ],
+        "after": {
+          "category": "headphones",
+          "max_price": 5000,
+          "strict_max": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "kind": "Functional",
+    "goal": "Ask for category and recover the budget in a new CLI process",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "my budget is ₹15,000",
+        "action": "clarify",
+        "reply": "Which category",
+        "after": {
+          "category": null,
+          "max_price": 15000,
+          "strict_max": false
+        }
+      },
+      {
+        "input": "monitors with usb-c",
+        "restart": true,
+        "action": "recommend",
+        "count": 2,
+        "ids": [
+          "MN04",
+          "MN05"
+        ],
+        "before": {
+          "max_price": 15000
+        },
+        "after": {
+          "category": "monitors",
+          "max_price": 15000,
+          "required": [
+            "usb-c"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "kind": "Functional",
+    "goal": "Apply a brand and exclusions across turns; use an inclusive limit",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "Cobalt mechanical keyboards up to ₹6,000",
+        "action": "recommend",
+        "count": 2,
+        "ids": [
+          "KB03",
+          "KB06"
+        ],
+        "after": {
+          "max_price": 6000,
+          "brand": "Cobalt",
+          "required": [
+            "mechanical"
+          ]
+        }
+      },
+      {
+        "input": "exclude wired",
+        "action": "recommend",
+        "count": 1,
+        "ids": [
+          "KB06"
+        ],
+        "after": {
+          "max_price": 6000,
+          "brand": "Cobalt",
+          "required": [
+            "mechanical"
+          ],
+          "excluded": [
+            "wired"
+          ]
+        }
+      },
+      {
+        "input": "up to ₹5,599",
+        "action": "recommend",
+        "count": 1,
+        "ids": [
+          "KB06"
+        ],
+        "after": {
+          "max_price": 5599,
+          "strict_max": false,
+          "brand": "Cobalt",
+          "excluded": [
+            "wired"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "kind": "Functional",
+    "goal": "Explain a zero-match result and retry after an explicit change",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "Aster noise cancelling headphones under ₹5,000",
+        "action": "no_match",
+        "count": 0,
+        "ids": [],
+        "reply": "raise your budget",
+        "after": {
+          "brand": "Aster",
+          "max_price": 5000,
+          "strict_max": true,
+          "required": [
+            "noise cancelling"
+          ]
+        }
+      },
+      {
+        "input": "up to ₹5,000",
+        "action": "recommend",
+        "count": 1,
+        "ids": [
+          "HP05"
+        ],
+        "reply": "Aster Hush",
+        "after": {
+          "brand": "Aster",
+          "max_price": 5000,
+          "strict_max": false,
+          "required": [
+            "noise cancelling"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "kind": "Functional",
+    "goal": "Switch categories while retaining the global budget",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "Lumen wireless headphones under 5k",
+        "action": "recommend",
+        "count": 1,
+        "ids": [
+          "HP03"
+        ],
+        "after": {
+          "brand": "Lumen",
+          "required": [
+            "wireless"
+          ],
+          "max_price": 5000
+        }
+      },
+      {
+        "input": "switch to keyboards",
+        "action": "recommend",
+        "count": 5,
+        "ids": [
+          "KB01",
+          "KB02",
+          "KB03"
+        ],
+        "after": {
+          "category": "keyboards",
+          "brand": null,
+          "required": [],
+          "excluded": [],
+          "max_price": 5000,
+          "strict_max": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "kind": "Functional",
+    "goal": "Inspect and reset saved requirements",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "monitors under ₹14,000",
+        "action": "recommend",
+        "count": 4,
+        "ids": [
+          "MN01",
+          "MN02",
+          "MN03"
+        ]
+      },
+      {
+        "input": "show requirements",
+        "action": "status",
+        "reply": "monitors · under ₹14,000"
+      },
+      {
+        "input": "start over",
+        "action": "reset",
+        "reply": "Requirements cleared",
+        "after": {
+          "category": null,
+          "max_price": null,
+          "required": [],
+          "excluded": []
+        }
+      },
+      {
+        "input": "recommend",
+        "action": "clarify",
+        "reply": "Which category",
+        "before": {
+          "category": null,
+          "max_price": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "kind": "Functional",
+    "goal": "Interpret conversational paraphrases and refine monitor size",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "I need a display I can connect with USB-C and spend no more than 14,999 rupees.",
+        "action": "recommend",
+        "count": 2,
+        "ids": [
+          "MN04",
+          "MN05"
+        ],
+        "after": {
+          "category": "monitors",
+          "max_price": 14999,
+          "strict_max": false,
+          "required": [
+            "usb-c"
+          ]
+        }
+      },
+      {
+        "input": "Make it 27 inches please.",
+        "action": "recommend",
+        "count": 1,
+        "ids": [
+          "MN05"
+        ],
+        "after": {
+          "category": "monitors",
+          "max_price": 14999,
+          "required": [
+            "27-inch",
+            "usb-c"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "kind": "Functional",
+    "goal": "Infer a feature expressed without a catalogue keyword",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "I need an illuminated keyboard under ₹6,000.",
+        "action": "recommend",
+        "count": 3,
+        "ids": [
+          "KB03",
+          "KB05",
+          "KB06"
+        ],
+        "model_mode": "semantic_plan",
+        "model_requires": "backlit",
+        "after": {
+          "category": "keyboards",
+          "max_price": 6000,
+          "strict_max": true,
+          "required": [
+            "backlit"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "kind": "Functional",
+    "goal": "Browse every monitor from a fresh and an active session",
+    "lessons": "L1–L5",
+    "turns": [
+      {
+        "input": "what all monitors you have",
+        "action": "browse",
+        "count": 8,
+        "ids": [
+          "MN01",
+          "MN02",
+          "MN03",
+          "MN04",
+          "MN05",
+          "MN06",
+          "MN07",
+          "MN08"
+        ],
+        "model_mode": "catalogue_browse",
+        "reply": "Showing 8 by ascending price",
+        "tool_arguments": {
+          "category": "monitors",
+          "max_price": null,
+          "strict_max": false,
+          "brand": null,
+          "required": [],
+          "excluded": []
+        },
+        "unchanged": true,
+        "after": {
+          "category": null
+        }
+      },
+      {
+        "input": "Cobalt mechanical keyboards up to ₹6,000",
+        "action": "recommend",
+        "count": 2,
+        "ids": [
+          "KB03",
+          "KB06"
+        ],
+        "after": {
+          "category": "keyboards",
+          "brand": "Cobalt",
+          "max_price": 6000,
+          "required": [
+            "mechanical"
+          ]
+        }
+      },
+      {
+        "input": "what monitors do you have?",
+        "action": "browse",
+        "count": 8,
+        "ids": [
+          "MN01",
+          "MN02",
+          "MN03",
+          "MN04",
+          "MN05",
+          "MN06",
+          "MN07",
+          "MN08"
+        ],
+        "model_mode": "catalogue_browse",
+        "reply": "Showing 8 by ascending price",
+        "tool_arguments": {
+          "category": "monitors",
+          "max_price": null,
+          "strict_max": false,
+          "brand": null,
+          "required": [],
+          "excluded": []
+        },
+        "unchanged": true,
+        "after": {
+          "category": "keyboards",
+          "brand": "Cobalt",
+          "max_price": 6000,
+          "required": [
+            "mechanical"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N01",
+    "kind": "Negative",
+    "goal": "Reject a negative budget and preserve the saved search",
+    "lessons": "L2–L5",
+    "turns": [
+      {
+        "input": "wireless headphones under ₹5,000",
+        "action": "recommend",
+        "count": 3,
+        "ids": [
+          "HP02",
+          "HP03",
+          "HP04"
+        ]
+      },
+      {
+        "input": "change budget to -4000",
+        "action": "invalid",
+        "reply": "whole rupees",
+        "unchanged": true,
+        "after": {
+          "max_price": 5000,
+          "required": [
+            "wireless"
+          ]
+        }
+      },
+      {
+        "input": "show results",
+        "action": "recommend",
+        "count": 3,
+        "ids": [
+          "HP02",
+          "HP03",
+          "HP04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "N02",
+    "kind": "Negative",
+    "goal": "Reject contradictory features without a catalogue call",
+    "lessons": "L2–L5",
+    "turns": [
+      {
+        "input": "headphones under 5k",
+        "action": "recommend",
+        "count": 4,
+        "ids": [
+          "HP01",
+          "HP02",
+          "HP03"
+        ]
+      },
+      {
+        "input": "require wireless and exclude wireless",
+        "action": "invalid",
+        "reply": "cannot be required and excluded",
+        "unchanged": true,
+        "after": {
+          "category": "headphones",
+          "required": [],
+          "excluded": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "N03",
+    "kind": "Negative",
+    "goal": "Reject an unsupported constraint instead of silently dropping it",
+    "lessons": "L2–L5",
+    "turns": [
+      {
+        "input": "waterproof headphones under ₹5,000",
+        "action": "invalid",
+        "reply": "could not apply",
+        "unchanged": true,
+        "after": {
+          "category": null,
+          "max_price": null
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+test_bad_model_plan_cannot_invoke_catalogue (test_core.AdvisorTests.test_bad_model_plan_cannot_invoke_catalogue) ... ok
+test_browse_rejects_a_plan_that_adds_filters (test_core.AdvisorTests.test_browse_rejects_a_plan_that_adds_filters) ... ok
+test_browse_returns_the_full_category_without_mutating_saved_filters (test_core.AdvisorTests.test_browse_returns_the_full_category_without_mutating_saved_filters) ... ok
+test_budget_boundary (test_core.AdvisorTests.test_budget_boundary) ... ok
+test_clear_and_reverse_constraints (test_core.AdvisorTests.test_clear_and_reverse_constraints) ... ok
+test_invalid_requests_preserve_context (test_core.AdvisorTests.test_invalid_requests_preserve_context) ... ok
+test_model_search_action_uses_verified_literal_operands (test_core.AdvisorTests.test_model_search_action_uses_verified_literal_operands) ... ok
+test_persistence_and_session_isolation (test_core.AdvisorTests.test_persistence_and_session_isolation) ... ok
+test_required_and_excluded_filters (test_core.AdvisorTests.test_required_and_excluded_filters) ... ok
+test_reset_removes_persistent_state (test_core.AdvisorTests.test_reset_removes_persistent_state) ... ok
+test_snapshot_conflict_preserves_newer_state (test_core.AdvisorTests.test_snapshot_conflict_preserves_newer_state) ... ok
+test_tool_failure_returns_error_and_rolls_back (test_core.AdvisorTests.test_tool_failure_returns_error_and_rolls_back) ... ok
+test_validator_rejects_incomplete_and_unexpected_model_arguments (test_core.AdvisorTests.test_validator_rejects_incomplete_and_unexpected_model_arguments) ... ok
+test_schema_request_and_provider_metadata (test_core.LLMClientTests.test_schema_request_and_provider_metadata) ... ok
+test_transport_failure_is_controlled (test_core.LLMClientTests.test_transport_failure_is_controlled) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.095s
+
+OK
+
+Injected catalogue failure trace: {'input': 'require hdmi', 'action': 'error', 'response': 'The catalogue or session store is temporarily unavailable. Please retry.', 'memory_before': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'memory_after': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': (), 'excluded': ()}, 'tool': {'name': 'filter_catalogue', 'arguments': {'category': 'monitors', 'max_price': 15000, 'strict_max': False, 'brand': None, 'required': ('hdmi',), 'excluded': ()}, 'status': 'error'}, 'model': {'status': 'fixture'}, 'elapsed_ms': 0.514}

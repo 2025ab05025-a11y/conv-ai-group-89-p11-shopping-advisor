@@ -1,0 +1,21 @@
+digraph architecture {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.10", dpi=185,
+         nodesep="0.30", ranksep="0.38", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#AFCDC0", fillcolor="#EDF5EF",
+        fontname="DejaVu Sans", fontsize=12, fontcolor="#143C32", margin="0.15,0.09"];
+  edge [color="#548273", fontcolor="#2C594C", fontsize=10, fontname="DejaVu Sans", arrowsize=.65];
+  user [label="Shopper via Streamlit or CLI"];
+  loop [label="Python advisor\nValidate plan, merge state, choose action", fillcolor="#D9EFE0"];
+  llm [label="Qwen2.5 Instruct\nLocal llama.cpp HTTP server", fillcolor="#DBEAF6", color="#ADC6D8"];
+  tool [label="L4 Catalogue filter\nRead-only query and row checks"];
+  db [label="SQLite products", shape=cylinder];
+  state [label="L5 Session memory\nSQLite sessions table", shape=cylinder];
+  out [label="Controlled response\nResults or clarification"];
+  user -> loop [label=" text + session ID"];
+  loop -> llm [dir=both, label=" message + snapshot / JSON plan "];
+  loop -> state [dir=both, label=" read / commit "];
+  loop -> tool [dir=both, label=" filter / checked rows "];
+  loop -> out [label=" validated reply "];
+  tool -> db [label=" bound SQL "];
+  {rank=same; state; tool; out;}
+}

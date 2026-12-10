@@ -1,0 +1,27 @@
+sku,category,brand,name,price,features
+HP01,headphones,Aster,Aster Solo,2499,wired|microphone
+HP02,headphones,Juniper,Juniper Air Mini,3199,wireless
+HP03,headphones,Lumen,Lumen Quiet 4,4499,wireless|noise cancelling|microphone
+HP04,headphones,Cobalt,Cobalt Drift,4999,wireless|noise cancelling
+HP05,headphones,Aster,Aster Hush,5000,wireless|noise cancelling|microphone
+HP06,headphones,Tern,Tern Float,5799,wireless|microphone
+HP07,headphones,Cobalt,Cobalt Studio X,6999,wired|noise cancelling|microphone
+HP08,headphones,Lumen,Lumen Quiet Pro,7499,wireless|noise cancelling|microphone
+HP09,headphones,Nimble,Nimble Clear,7999,wireless|noise cancelling
+HP10,headphones,Aster,Aster Reference,11999,wired|microphone
+KB01,keyboards,Nimble,Nimble Type,1899,wired
+KB02,keyboards,Aster,Aster Type Air,2999,wireless
+KB03,keyboards,Cobalt,Cobalt Click,3499,wired|mechanical|backlit
+KB04,keyboards,Juniper,Juniper Keys,4199,wireless|mechanical
+KB05,keyboards,Lumen,Lumen Keys Glow,4899,wireless|mechanical|backlit
+KB06,keyboards,Cobalt,Cobalt Click Air,5599,wireless|mechanical|backlit
+KB07,keyboards,Tern,Tern Studio,6299,wired|mechanical|backlit
+KB08,keyboards,Juniper,Juniper Keys Pro,7999,wireless|mechanical|backlit
+MN01,monitors,Nimble,Nimble View 24,6999,24-inch|hdmi
+MN02,monitors,Aster,Aster View 24,8299,24-inch|hdmi
+MN03,monitors,Cobalt,Cobalt View 27,9999,27-inch|hdmi
+MN04,monitors,Lumen,Lumen Display 24,11999,24-inch|hdmi|usb-c
+MN05,monitors,Tern,Tern View 27C,14999,27-inch|hdmi|usb-c
+MN06,monitors,Cobalt,Cobalt Motion 27,17999,27-inch|hdmi|144hz
+MN07,monitors,Juniper,Juniper View 27C,19999,27-inch|hdmi|usb-c|144hz
+MN08,monitors,Lumen,Lumen Studio 27,24999,27-inch|hdmi|usb-c|144hz

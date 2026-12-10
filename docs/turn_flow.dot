@@ -1,0 +1,27 @@
+digraph turn_flow {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.10", dpi=185,
+         nodesep="0.32", ranksep="0.30", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#AFCDC0", fillcolor="#EDF5EF",
+        fontname="DejaVu Sans", fontsize=12, fontcolor="#143C32", margin="0.19,0.09"];
+  edge [color="#548273", fontcolor="#2C594C", fontsize=10, fontname="DejaVu Sans", arrowsize=.62];
+  input [label="Normalize the input and read saved requirements"];
+  llm [label="LLM proposes a JSON action and edits\nInference occurs outside the SQLite transaction", fillcolor="#DBEAF6", color="#ADC6D8"];
+  check [label="Validate schema and typed values\nMerge edits and recheck saved snapshot", fillcolor="#D9EFE0"];
+  control [label="Clarify, help, status, reset\nor explain an invalid request"];
+  query [label="Run filter_catalogue()\nBind parameters and check rows"];
+  save [label="Commit valid changes\nor clear state on reset"];
+  err [label="Model, tool or state conflict\nReturn an error or ask for retry", fillcolor="#F8EAD9", color="#D7B783"];
+  reply [label="Controlled response and trace\nModel request, memory and tool result", fillcolor="#D9EFE0"];
+  input -> llm -> check;
+  llm -> err [label=" inference error "];
+  check -> control [label=" control / invalid "];
+  check -> query [label=" search or browse "];
+  check -> err [label=" invalid plan / conflict "];
+  query -> save [label=" checked result "];
+  query -> err [label=" tool error "];
+  control -> save [label=" clarification edit / reset "];
+  control -> reply [label=" read-only reply "];
+  err -> reply;
+  save -> reply;
+  {rank=same; control; query; err;}
+}

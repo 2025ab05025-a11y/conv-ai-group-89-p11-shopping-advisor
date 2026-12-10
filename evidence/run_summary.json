@@ -1,0 +1,16 @@
+{
+  "run_at": "2026-12-10T21:02:08+05:30",
+  "python": "3.13.4",
+  "sqlite": "3.49.1",
+  "cases": 12,
+  "passed": 12,
+  "turns": 26,
+  "median_turn_ms": 4145.675,
+  "max_turn_ms": 12032.067,
+  "models": [
+    "qwen2.5-1.5b-instruct"
+  ],
+  "successful_model_calls": 26,
+  "median_model_ms": 4143.819,
+  "latency_scope": "Local CLI turn processing including LLM inference, excluding process startup, browser, and transaction commit."
+}
