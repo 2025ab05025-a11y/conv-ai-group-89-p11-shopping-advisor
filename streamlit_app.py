@@ -1,5 +1,22 @@
-"""Browser interface for the P11 Conversational Shopping Advisor."""
-
+# ============================================================
+# P11 Conversational Shopping Advisor
+# ------------------------------------------------------------
+# This application provides an interactive, AI-powered shopping
+# assistant that helps users find suitable headphones,
+# mechanical keyboards, and monitors based on their preferences.
+#
+# Key Features:
+# - Conversational product search and recommendations
+# - Budget and brand-based filtering
+# - Product feature and requirement tracking
+# - Persistent session-based shopping preferences
+# - SQLite database integration
+# - Interactive Streamlit chat interface
+# - Optional debugging and execution trace details
+#
+# Built using Python, Streamlit, SQLite, and an LLM-based
+# conversational recommendation engine.
+# ============================================================
 import os
 from pathlib import Path
 import sqlite3
@@ -53,11 +70,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
 @st.cache_resource
 def get_advisor(path: Path) -> Advisor:
     return Advisor(Store(path))
-
 
 try:
     advisor = get_advisor(Path(os.environ.get("SHOP_ADVISOR_DB", str(DEFAULT_DB))))
@@ -67,7 +82,6 @@ except (OSError, ValueError, sqlite3.Error):
 
 if "session_id" not in st.session_state:
     st.session_state.update(session_id=uuid4().hex, transcript=[], requirements=Constraints())
-
 
 def submit(message: str) -> None:
     result = advisor.turn(st.session_state.session_id, message)

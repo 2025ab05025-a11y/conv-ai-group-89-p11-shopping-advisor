@@ -1,5 +1,7 @@
 """Run the real CLI in subprocesses and save raw transcripts plus verdicts."""
-
+# Automates Streamlit UI testing using Playwright and Chromium,
+# validates shopping interactions, checks mobile responsiveness,
+# and captures screenshots as browser test evidence.
 import argparse
 import csv
 from datetime import datetime, timedelta, timezone
