@@ -1,4 +1,7 @@
 """Exercise the Streamlit UI in Chromium and save browser evidence."""
+# Automates Streamlit UI testing using Playwright and Chromium,
+# validates shopping interactions, checks mobile responsiveness,
+# and captures screenshots as browser test evidence.
 
 import argparse
 from datetime import datetime, timedelta, timezone
