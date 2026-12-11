@@ -1,4 +1,5 @@
 """SQLite catalogue setup and persistent session-scoped requirements."""
+# L5 session memory: SQLite persistence, session isolation and reset
 
 from contextlib import contextmanager
 from hashlib import sha256
